@@ -16,7 +16,6 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: clip;
 }
 
 body {
@@ -24,6 +23,10 @@ body {
   color: var(--text);
   background: var(--white);
   font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+main,
+.site-footer {
   overflow-x: clip;
 }
 
@@ -63,6 +66,7 @@ footer[id] {
 }
 
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -791,6 +795,10 @@ footer[id] {
 
 .mobile-nav.is-open {
   display: block;
+}
+
+.mobile-nav .nav-link::after {
+  display: none;
 }
 
 .page-banner {

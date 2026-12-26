@@ -64,8 +64,14 @@
     window.AOS.init({
       duration: 800,
       once: true,
-      offset: 70,
-      easing: "ease-out-cubic"
+      offset: 40,
+      easing: "ease-out-cubic",
+      disable: false,
+      startEvent: "DOMContentLoaded"
+    });
+
+    window.addEventListener("load", function () {
+      window.AOS.refresh();
     });
   }
 
