@@ -5,11 +5,13 @@
   var menuIcon = document.getElementById("menu-icon");
   var mobileLinks = mobileNav ? mobileNav.querySelectorAll("a") : [];
   var lastScrollY = window.scrollY;
+  var menuOpenedAt = 0;
 
   function closeMobileNav() {
     if (!mobileNav || !menuBtn) return;
     mobileNav.classList.remove("is-open");
     menuBtn.setAttribute("aria-expanded", "false");
+    menuOpenedAt = 0;
     if (menuIcon) {
       menuIcon.className = "ri-menu-line";
     }
@@ -19,6 +21,8 @@
     if (!mobileNav || !menuBtn) return;
     mobileNav.classList.add("is-open");
     menuBtn.setAttribute("aria-expanded", "true");
+    menuOpenedAt = Date.now();
+    lastScrollY = window.scrollY;
     if (menuIcon) {
       menuIcon.className = "ri-close-line";
     }
@@ -45,7 +49,12 @@
         header.classList.toggle("is-scrolled", window.scrollY > 8);
       }
 
-      if (mobileNav && mobileNav.classList.contains("is-open") && Math.abs(window.scrollY - lastScrollY) > 6) {
+      if (
+        mobileNav &&
+        mobileNav.classList.contains("is-open") &&
+        Date.now() - menuOpenedAt > 450 &&
+        Math.abs(window.scrollY - lastScrollY) > 6
+      ) {
         closeMobileNav();
       }
 
